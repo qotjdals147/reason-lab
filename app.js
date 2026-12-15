@@ -325,17 +325,17 @@
     if (!$('#detailScreen').hidden) closeItem();
   }
 
-  /* ---------- 광고 빈칸 접기 ---------- */
+  /* ---------- 광고: 실제로 채워진 슬롯만 표시(빈칸 방지) ---------- */
   function collapseAds(final) {
     var noScript = typeof window.adsbygoogle === 'undefined';
     Array.prototype.forEach.call(document.querySelectorAll('.ad'), function (ad) {
       var ins = ad.querySelector('ins.adsbygoogle');
-      if (!ins) { ad.classList.add('unfilled'); return; }
+      if (!ins) { ad.classList.remove('filled'); return; }
       var status = ins.getAttribute('data-ad-status');
       var h = ins.getBoundingClientRect().height;
-      if (status === 'filled' && h >= 8) { ad.classList.remove('unfilled'); return; }
-      if (status === 'unfilled') { ad.classList.add('unfilled'); return; }
-      if (!status && (final || noScript)) ad.classList.add('unfilled');
+      if (status === 'filled' && h >= 8) { ad.classList.add('filled'); return; }
+      if (status === 'unfilled') { ad.classList.remove('filled'); return; }
+      if (!status && (final || noScript)) ad.classList.remove('filled');
     });
   }
 
