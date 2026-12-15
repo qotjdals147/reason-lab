@@ -7,6 +7,9 @@
 - 라이브: <https://reason-lab.pages.dev/>
 - 저장소: <https://github.com/qotjdals147/reason-lab>
 - 배포: 앱팩 공용 Cloudflare Pages 계정(`Simhyeonu8@gmail.com's Account`, `c65ecfe8b05ecf42274bc883750e1a9c`) — 프로젝트명 `reason-lab`
+- 애드센스: `comsensei147@gmail.com`(`pub-1889583966867923`) · 2026-12-15 사이트 추가 → 코드 스니펫 소유권 확인 → 검토 요청(`준비 중`)
+- 서치콘솔: `comsensei147@gmail.com` · URL 접두어 속성 `https://reason-lab.pages.dev/` · `google40c25099bad94a85.html`로 소유권 확인 · `sitemap.xml` 제출(2026-12-15)
+- Web Analytics: 계정 65개 한도로 신규 등록이 되지 않아 비콘 미탑재
 
 ## 기능
 
