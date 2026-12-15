@@ -117,6 +117,9 @@ def main():
         check("상세 제목", "택시에 지갑" in page.inner_text(".d-title"), page.inner_text(".d-title"))
         check("꼬리 질문 2개", page.locator("#detailBody .qa").count() == 2,
               page.locator("#detailBody .qa").count())
+        qa_text = page.inner_text("#detailBody")
+        check("방어 답변에 {min} 원문 노출 없음", "{min}" not in qa_text and "{name}" not in qa_text,
+              "{min}" in qa_text)
         boss_msg = page.inner_text("#preview")
         check("상사 메시지 기본값(팀장님·10분)",
               "팀장님" in boss_msg and "10분" in boss_msg and "습니다" in boss_msg, boss_msg[:40])

@@ -141,6 +141,20 @@
   }
 
   /* ---------- 상세 ---------- */
+  function nameNow() {
+    return state.prefs.names[state.aud] || '';
+  }
+  function fillTokens(text, name, min) {
+    var nm = (name || '').trim() || (AUD.filter(function (a) { return a.id === state.aud; })[0] || AUD[0]).name;
+    var m = (min || '').toString().replace(/[^0-9]/g, '') || '10';
+    return String(text).replace(/\{name\}/g, nm).replace(/\{min\}/g, m);
+  }
+  function refreshTemplates() {
+    Array.prototype.forEach.call(document.querySelectorAll('#detailBody [data-tpl]'), function (el) {
+      el.textContent = fillTokens(el.getAttribute('data-tpl'), nameNow(), state.prefs.min);
+    });
+  }
+
   function messageFor(it, aud, name, min) {
     var tpl = it.m[aud] || '';
     var nm = (name || '').trim();
@@ -158,7 +172,8 @@
     var c = catOf(it.cat);
     var fav = !!state.favs[it.id];
     var qHtml = it.q.map(function (p) {
-      return '<div class="qa"><p class="qa-q">Q. ' + esc(p[0]) + '</p><p class="qa-a">' + esc(p[1]) + '</p></div>';
+      return '<div class="qa"><p class="qa-q">Q. ' + esc(fillTokens(p[0], nameNow(), state.prefs.min)) + '</p>' +
+        '<p class="qa-a" data-tpl="' + esc(p[1]) + '">' + esc(fillTokens(p[1], nameNow(), state.prefs.min)) + '</p></div>';
     }).join('');
 
     $('#detailBody').innerHTML =
@@ -209,9 +224,10 @@
   function updatePreview() {
     var pre = $('#preview');
     if (!pre || !state.current) return;
-    var name = $('#fName') ? $('#fName').value : (state.prefs.names[state.aud] || '');
+    var name = $('#fName') ? $('#fName').value : state.prefs.names[state.aud];
     var min = $('#fMin') ? $('#fMin').value : state.prefs.min;
     pre.textContent = messageFor(state.current, state.aud, name, min);
+    refreshTemplates();
   }
 
   function bindDetail(it) {
